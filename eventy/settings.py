@@ -15,6 +15,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'api',
     'invites',
     'users',
 ]
@@ -89,3 +91,9 @@ STATICFILES_DIRS = [
 AUTH_USER_MODEL = 'users.User'
 
 LOGIN_URL = 'users:login'
+
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ]
+}
