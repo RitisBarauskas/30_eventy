@@ -8,10 +8,10 @@
 <h1>{{ invite.title }}</h1>
 
 <div class="invite">
-    <p><strong>Дата и время:</strong> {{ invite.date }}</p>
-    <p><strong>Город:</strong> {{ invite.city_id }}</p>
-    <p><strong>Описание:</strong> {{ invite.description }}</p>
+    <p><strong>Дата и время:</strong> {{ invite.date_event }}</p>
+    <p><strong>Город:</strong> {{ invite.city.name }}</p>
     <p><strong>Вместимость:</strong> {{ invite.capacity }}</p>
+    <p><strong>Описание:</strong> {{ invite.description }}</p>
     <p><strong>Место:</strong> {{ invite.place }}</p>
 </div>
 

@@ -1,0 +1,14 @@
+{% extends 'extends/base.html' %}
+
+{% block content %}
+
+    <div class="invite">
+        <h2>Добавить событие</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Сохранить</button>
+        </form>
+    </div>
+
+{% endblock %}

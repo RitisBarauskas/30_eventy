@@ -1,0 +1,23 @@
+{% extends 'extends/base.html' %}
+
+{% block content %}
+
+{% for invite in invites %}
+    <div class="invite">
+        <h2>{{ invite.title }}</h2>
+        {% for tag in invite.tags.all %}
+            <span class="tag"><a href="{% url 'invites:tag_detail' tag.slug %}"><font color="{{ tag.color }}">{{ tag.name }}</font></a></span>
+        {% endfor %}
+
+        <p><strong>Дата и время:</strong> {{ invite.date_event }}</p>
+        <p><strong>Город:</strong> {{ invite.city.name }}</p>
+        <p><strong>Вместимость:</strong> {{ invite.capacity }}</p>
+        <p><a href="{% url 'invites:invite_detail' invite.id %}">Подробнее</a></p>
+
+    </div>
+    <hr>
+{% empty %}
+    <p>Нет предстоящих событий.</p>
+{% endfor %}
+
+{% endblock %}

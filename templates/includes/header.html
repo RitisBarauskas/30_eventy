@@ -1,0 +1,24 @@
+<header>
+    <nav class="d-flex justify-content-between">
+        <ul class="list-group list-group-horizontal-sm">
+            <li class="list-group-item"><a href="{% url 'invites:index' %}">Главная</a></li>
+            {% if user.is_authenticated %}
+            <li class="list-group-item"><a href="{% url 'invites:invite_create' %}">Добавить событие</a></li>
+            {% endif %}
+        </ul>
+        <ul class="list-group list-group-horizontal-sm">
+        {% if user.is_authenticated %}
+            <li class="list-group-item">Привет, <a href="">{{ user.first_name }}</a></li>
+            <li class="list-group-item">
+                <form action="{% url 'users:logout' %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit">Выйти</button>
+                </form>
+            </li>
+        {% else %}
+            <li class="list-group-item"><a href="{% url 'users:login' %}">Войти</a></li>
+            <li class="list-group-item"><a href="">Зарегистрироваться</a></li>
+        {% endif %}
+        </ul>
+    </nav>
+</header>
